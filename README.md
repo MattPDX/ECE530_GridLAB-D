@@ -18,7 +18,7 @@ The format of the folders are:
 
 These folders are populated at start; however, if you wish to run your own ZIP cases, you must run the .glm file shown below and manually relocate all .csv results to each respective folder. NOTE: The plots running 15kVA and 25kVA use the folder name as the base rated apparent power!
 
-To run the plots:
+To run the plots:\
 python3 python_plot.py --data ".\GridLab-D\IEEE_4_Node_Feeder_Exercise-main\"
 
 or for the ZIP cases:
