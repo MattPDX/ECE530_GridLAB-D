@@ -1,0 +1,3 @@
+rating_kVA,verdict,cases_ok,worst_case,max_loading_pct,operating_margin_pct,V_min_pu,V_max_pu,max_overload_min,first_limit_case,first_limit_time,first_limit_reason,not_evaluated,meets_25pct_margin
+15.0,FAIL,0/4,cP,114.31861446365106,-14.318614463651059,0.9724208333333332,0.9983500000000001,70.0,cP,2025-09-01 05:56:00,loading > 100 %,,False
+25.0,PASS,4/4,cP,68.90528678264391,31.094713217356087,0.9818749999999999,0.9992041666666667,0.0,,,,,True

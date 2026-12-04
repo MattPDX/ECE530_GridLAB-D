@@ -1,0 +1,13 @@
+quantity,unit,peak,time
+House 1 household,W,1828.15,2025-09-01 08:15:00
+House 1 water heater,W,4503.2300000000005,2025-09-01 12:16:00
+House 1 combined service,W,5790.47,2025-09-01 07:29:00
+House 2 household,W,1264.92,2025-09-01 21:01:00
+House 2 water heater,W,4502.74,2025-09-01 12:16:00
+House 2 combined service,W,5728.65,2025-09-01 21:27:00
+House 3 household,W,9772.25,2025-09-01 14:00:00
+House 3 water heater,W,4502.589999999999,2025-09-01 00:28:00
+House 3 combined service,W,9772.25,2025-09-01 14:00:00
+Sum of services (coincident),W,17216.93,2025-09-01 07:29:00
+Transformer input P,W,17262.0,2025-09-01 07:29:00
+Transformer input |S|,VA,17311.580105455425,2025-09-01 07:29:00
