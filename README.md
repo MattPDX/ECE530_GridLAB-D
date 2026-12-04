@@ -1,13 +1,12 @@
-GRIDLAB-D version 5.3.0
+GRIDLAB-D version 5.3.0\
 Python Version 3.15.0
 
+Figures Folder includes my results of the project including extra csv files. This folder is not required, but may be useful for zooming in or comparing tables.\
 PlotGridLABD, GridLAB_Plot, and GridLab-D were each treated as IDE repositories with their own respective folders shown here.\
 Each interact independently, but GridLab-D\IEEE_4_Node_Feeder_Exercise-main\ creates and holds the necessary files for the python plotters.\
 Information on how to run these are below.
 
 -----------
-
-Figures Folder includes my results of the project including extra csv files. This folder is not required, but may be useful for zooming in or comparing tables.
 
 PlotGridLABD will use the meter_pole.csv generated from the Gridlab-D glm in it's own repository to create a png of figure 3 from the report, showing total real power, reactive power, and collective energy of the 400kVA poletop transformer.\
 Use 'python3 PlotGridLABD.py' to run. If you need a different file to read the .csv, change it inside of the code.
