@@ -1,0 +1,37 @@
+The house_profile documents supplied use (kW) as units but gridlab-d uses 
+Watts (W) as its read input, these were converted within the .glm feeder
+code at the bottom of the triplex_load object as:
+	constant_power_12_real player_house_load_1.value * 1000;
+
+Each triplex_load house was given this modifier so that every house_profile
+is read correctly. Nothing else will be needed going forward because of this.
+
+The water-heater units provided and read:
+Provided:						Read:
+tank_volume[gal]				[gal]
+tank_setpoint[degF]				[degF]
+thermostat_deadband[degF]		[degF]
+heating_element_capacity[kW]	[kW]
+inlet_water_temperature[degF]	[degF]
+tank_UA[Btu/(h*degF)			[Btu*h/degF]
+temperature[degF]				[degF]
+
+Ignored difference as it's not within the scope of the assignment
+Otherwise, all values and their units accounted for, no changes.
+
+- Waterheater location was set to INSIDE as an ELECTRIC heat_mode
+within the house_shell it's located in.
+- All heaters use the same water_draw profile, so each house will have
+the same maximum power-draw at the same times.
+- air_temperature INDOOR of the house-shell set to 72 degrees
+to have the waterheater indoor temperature be regulated.
+- House system_mode OFF to remove thermostat calling
+- House heating_system_type, cooling_system_type, and auxiliary_system_type
+set to NONE, thermal_integrity_level set to VERY_GOOD such that air_temperature
+remains at 72 degF for consistent waterheater air temperatures.
+
+With XFMR=15:
+	ZIP_MIX:	transformer:splitpole 110.35% of its rated power value
+	ZIP_Z:		transformer:splitpole 109.78% of its rated power value
+	ZIP_I:		transformer:splitpole 110.72% of its rated power value
+	ZIP_P:		transformer:splitpole 110.74% of its rated power value

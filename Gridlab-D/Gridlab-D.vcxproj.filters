@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_1.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_2.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_3.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_4.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_5.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_6.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_7.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_8.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_9.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_10.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_11.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_12.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_13.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_14.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_15.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_16.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_17.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_18.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_19.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_20.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_21.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_22.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_23.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_24.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_25.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_26.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_27.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_28.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_29.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_30.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_31.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_32.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_33.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_34.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_35.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_36.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_37.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_38.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_39.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_40.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_41.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_42.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_43.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_44.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_45.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_46.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_47.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_48.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_49.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_50.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_51.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_52.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_53.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_54.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_55.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_56.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_57.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_58.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_59.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_60.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_61.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_62.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_63.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_64.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_65.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_66.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_67.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_68.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_69.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_70.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_71.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_72.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_73.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_74.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_75.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_76.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_77.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_78.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_79.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_80.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_81.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_82.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_83.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_84.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_85.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_86.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_87.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_88.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_89.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_90.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_91.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_92.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_93.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_94.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_95.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_96.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_97.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_98.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_99.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_100.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_101.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_102.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_103.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_104.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_105.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_106.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_107.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_108.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_109.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_110.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_111.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_112.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_113.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_114.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_115.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_116.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_117.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_118.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_119.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\house_profiles_datasets\house_profile_120.csv" />
+    <None Include="IEEE_4_Node_Feeder_Exercise-main\water_draw.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Notes.txt" />
+  </ItemGroup>
+</Project>

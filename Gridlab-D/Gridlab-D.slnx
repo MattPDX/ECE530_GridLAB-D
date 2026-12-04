@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Gridlab-D.vcxproj" Id="4bc1733a-9585-4ccb-a703-1d9c720b9284" />
+</Solution>

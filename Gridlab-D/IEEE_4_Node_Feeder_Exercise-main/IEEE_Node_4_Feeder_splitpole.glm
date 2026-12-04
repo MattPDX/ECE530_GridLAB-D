@@ -1,0 +1,687 @@
+//  Matt Schroeder
+//  12/4/2026
+//  ECE530 Gridlab-D 3 House Project
+
+#set threadcount=1
+
+  // Water heater parameters:
+    // location is inside the house.
+    // water temperature 120 F.
+    // type Electric water heater
+    // Volume 50 Gallons
+    // Deadband = 2F
+    // Capacity 4.5 kW
+    // inlet water temperature 60 F
+    // tank_UA 3.3
+
+
+// ============================================================================
+//  PROJECT CONFIGURATION
+// ============================================================================
+//
+//  House demand profiles: choose any number from 1 to 120 for each house.
+//  Number N selects the file house_profile_N.csv, which is played into that
+//  house's triplex_load.
+#define HOUSE1_PROFILE_NUM=50
+#define HOUSE2_PROFILE_NUM=103
+#define HOUSE3_PROFILE_NUM=120
+
+//  Water-draw files (gallons per minute), one per house.
+//  All three default to water_draw.csv in the working folder, which means the
+//  three houses would share one draw profile. If each house has its own file,
+//  point each macro at it, e.g.  house1/water_draw.csv
+#define HOUSE1_WATER_FILE=water_draw.csv
+#define HOUSE2_WATER_FILE=water_draw.csv
+#define HOUSE3_WATER_FILE=water_draw.csv
+
+//  HOUSE METER PROPERTIES
+//  House Meters are the service meters
+//  They contain each house with it's water heater included
+#define HOUSE_METER_PROPERTY=measured_real_power,voltage_12,measured_current_2,measured_reactive_power,measured_real_energy
+
+//  HOUSE ONLY PROPERTIES
+//  These properties only affect the single-house
+//  properties without the water-heater included.
+//  This melds into the house diagnostic csv.
+#define house_Properties=constant_power_12_real
+
+//  WATER HEATER ONLY PROPERTIES
+//  These properties output to wh_#.csv
+//  This ignores the house it's in, but uses its indoor room temp = 72F
+#define wh_Properties=actual_load, temperature, water_demand
+
+//  Recorder sample interval, in seconds, for all four output CSV files.
+#define RECORD_INTERVAL=60
+
+//  ZIP File Configurations for the 3 house triplex_loads
+//  LOAD_PF Lagging(positive) or Leading(negative)
+//  ZIP_Z/I/P must equal 1
+#define LOAD_PF=0.95
+#define ZIP_Z=0.4
+#define ZIP_I=0.3
+#define ZIP_P=0.3
+#define POWER_SCALE=1052.631579     // Total apparent power at nominal voltage
+                                    // POWER_SCALE = P_kW*1000/0.95
+                                    // This is for PF inclusion -^
+
+//  Poletop transformer kVA rating
+#define XFMR_kVA=25
+
+#set profiler=1
+module tape;
+module powerflow {
+	solver_method NR;
+};
+module generators;
+module residential {
+	implicit_enduses NONE;
+  //implicit_enduses LIGHTS|PLUGS|DISHWASHER|MICROWAVE|FREEZER|REFRIGERATOR|RANGE|CLOTHESWASHER|DRYER;
+};
+
+class player {
+    double value;
+}
+
+// Adjust the timezone to Portland, OR.
+clock {
+    timezone PST8;
+    timestamp '2025-09-01 00:00:00';
+	stoptime '2025-09-01 23:59:00';
+}
+// IEEE 4 Node Feeder: Balanced step-down delta-delta
+
+object line_configuration {
+	name LC300;
+	conductor_A OH100;
+	conductor_B OH100;
+	conductor_C OH100;
+	conductor_N OH101;
+	spacing LS200;
+}
+object line_spacing {
+	name LS200;
+	distance_AB 2.5;
+	distance_BC 4.5;
+	distance_AC 7.0;
+	distance_AN 5.656854;
+	distance_BN 4.272002;
+	distance_CN 5.0;
+}
+object overhead_line_conductor {
+	name OH100;
+	geometric_mean_radius 0.0244;
+	resistance 0.306;
+}
+object overhead_line_conductor {
+	name OH101;
+	geometric_mean_radius 0.00814;
+	resistance 0.592;
+}
+object transformer_configuration {
+	name XFC400;
+	connect_type 2;
+	power_rating 6000;
+	primary_voltage 12470;
+	secondary_voltage 4160;
+	resistance 0.01;    // pu values
+	reactance 0.06;
+}
+object transformer_configuration {
+	name PoleTop;
+	connect_type SINGLE_PHASE_CENTER_TAPPED;
+    power_rating ${XFMR_kVA};
+	powerC_rating ${XFMR_kVA};
+	primary_voltage 2400;
+	secondary_voltage 120;
+	resistance 0.01;
+	reactance 0.06;
+}
+object triplex_line_configuration {
+      name triplex_line_config;
+      conductor_1 Name_1_0_AA_triplex;
+      conductor_2 Name_1_0_AA_triplex;
+      conductor_N Name_1_0_AA_triplex;
+      insulation_thickness 0.1;
+      diameter 0.4;
+}
+object triplex_line_conductor {
+      name Name_1_0_AA_triplex;
+      resistance 0.57;
+      geometric_mean_radius 0.0111;
+}
+
+object node{
+	name Node1;
+	bustype SWING;
+	phases ABC;
+	voltage_A +7199.558+0.000j;
+	voltage_B -3599.779-6235.000j;
+	voltage_C -3599.779+6235.000j;
+	nominal_voltage 7199.558;
+}
+
+object overhead_line{
+	name Link12;
+	phases ABC;
+	from Node1;
+	to Node2;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 7199.558;
+}
+
+object node{
+	name Node2;
+	phases ABC;
+	voltage_A +7199.558+0.000j;
+	voltage_B -3599.779-6235.000j;
+	voltage_C -3599.779+6235.000j;
+	nominal_voltage 7199.558;
+}
+
+object transformer{
+	name substation_transformer;
+	phases ABC;
+	from Node2;
+	to substation_meter;
+	configuration XFC400;
+}
+
+object meter{
+	  name substation_meter;
+	  phases ABCN;
+	  nominal_voltage 4160;
+      object recorder{
+        name rec_subfeeder;
+        file Sub_Feeder.csv;
+        interval ${RECORD_INTERVAL};
+        property measured_real_power,measured_real_energy;   // Measured real power for 3.1 part 4
+      };
+}
+
+object overhead_line{
+	name branch;
+	phases ABC;
+	from substation_meter;
+	to Node3;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 2401.777;
+}
+object node{
+	name Node3;
+	phases ABC;
+	voltage_A +2401.777+0.000j;
+	voltage_B -1200.889-2080.000j;
+	voltage_C -1200.889+2080.000j;
+	nominal_voltage 4160;
+}
+
+object overhead_line{
+	name branch1;
+	phases ABC;
+	from Node3;
+	to Node4;
+	length 2000;
+	configuration LC300;
+	nominal_voltage 4160;
+}
+
+object meter{
+    name Node4;
+    phases ABCN;
+    nominal_voltage 4160;
+    voltage_A +2401.777+0.000j;
+    voltage_B -1200.889-2080.000j;
+    voltage_C -1200.889+2080.000j;
+    object recorder{
+        name rec_before_poletran;
+        file Before_Poletop_P.csv;
+        interval ${RECORD_INTERVAL};
+        property measured_real_power,measured_reactive_power,measured_real_energy,measured_voltage_C,measured_current_C;
+    };
+}
+
+object transformer{
+	name splitpole;
+	phases CS;
+	from Node4;
+	to meter_pole;
+	configuration PoleTop;
+}
+
+
+
+object triplex_meter{
+	name meter_pole;
+	phases CS;
+	nominal_voltage 120;
+
+    // V-I-P results directly after poletop transformer
+    // 
+    object recorder{
+      name rec_poletran;
+      parent meter_pole;
+      file Poletop_V_I_P.csv;
+      interval ${RECORD_INTERVAL};
+      property voltage_12, measured_current_2, measured_real_power;
+    };
+}
+
+// ============================================================================
+//  SPLIT-POLE SECONDARY SERVING THREE PARALLEL HOUSES
+// ============================================================================
+//
+//      Node4 --> splitpole --> meter_pole
+//                                 |
+//            +--------------------+--------------------+
+//            |                    |                    |
+//       tline_house_1        tline_house_2        tline_house_3          (triplex_line)
+//            |                    |                    |
+//       house_meter_1        house_meter_2        house_meter_3          (triplex_meter)
+//            |- house_load_1      |- house_load_2      |- house_load_3   triplex_load + player
+//            '- house_shell_1     '- house_shell_2     '- house_shell_3  house (carries WH only)
+//            '- wh_1              '- wh_2              '- wh_3           waterheater + player
+//
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+//  POLE-TOP METER RECORDER
+// ----------------------------------------------------------------------------
+// meter_pole is defined in the baseline. This recorder logs what it measures:
+// the total real/reactive power and energy delivered by the splitpole
+// transformer to all three parallel houses. Output: meter_pole.csv
+
+object recorder {
+    name rec_meter_pole;
+    parent meter_pole;                  // the object being recorded
+    file meter_pole.csv;                // output file, written to the working folder
+    interval ${RECORD_INTERVAL};        // seconds between samples (set in the config block)
+    property measured_real_power,measured_reactive_power,measured_real_energy;
+}
+
+// ----------------------------------------------------------------------------
+//  HOUSE 1
+// ----------------------------------------------------------------------------
+
+// --- Service drop: pole-top meter to house 1 meter -----------------------
+
+object triplex_line {
+    name tline_house_1;
+    phases CS;                          // C-phase primary, split-phase (S) secondary
+    from meter_pole;
+    to house_meter_1;
+    length 100 ft;
+    configuration triplex_line_config;  // baseline 1/0 AA triplex configuration
+    nominal_voltage 120;
+}
+
+// --- House 1 service meter -------------------------------------------------
+// Everything inside house 1 is attached to this meter (as children), so it
+// measures the triplex_load PLUS the water heater combined.
+object triplex_meter {
+    name house_meter_1;
+    phases CS;
+    nominal_voltage 120;
+}
+
+// Output: house_meter_1.csv = combined house 1 demand (load + water heater).
+object recorder {
+    name rec_house_meter_1;
+    parent house_meter_1;
+    file house_meter_1.csv;
+    interval ${RECORD_INTERVAL};
+    property ${HOUSE_METER_PROPERTY};
+}
+
+// --- House 1 demand (triplex_load) ----------------------------------------
+// The triplex_load represents house 1's electrical demand. As a child of
+// house_meter_1 its power is added to that meter.
+object triplex_load {
+    name house_load_1;
+    parent house_meter_1;
+    phases CS;
+    nominal_voltage 120;
+
+    // UNCOMMENT BELOW LINE TO RETURN FROM ZIP-LOAD CALCULATIONS
+    // constant_power_12_real player_house_load_1.value * 1000; // kW -> W conversion from .csv files
+    // ZIP Load Configurations
+    // COMMENT OUT ZIP LOAD TO RETURN TO ABOVE kW -> W CONVERSIONS
+    base_power_12 player_house_load_1.value*${POWER_SCALE};
+    
+    impedance_pf_12 ${LOAD_PF};
+    current_pf_12 ${LOAD_PF};
+    power_pf_12 ${LOAD_PF};
+
+    impedance_fraction_12 ${ZIP_Z};
+    current_fraction_12 ${ZIP_I};
+    power_fraction_12 ${ZIP_P};
+    // End Zip Load
+}
+
+// Plays house_profile_<number>.csv into the load. 
+object player {
+    name player_house_load_1;
+    // parent house_load_1;
+    // property constant_power_12_real;
+    file "./house_profiles_datasets/house_profile_${HOUSE1_PROFILE_NUM}.csv";
+}
+
+// --- House 1 electrical shell for the water heater ------------------------
+// GridLAB-D's waterheater draws power through a parent `house` (the house
+// supplies the circuit panel the heater attaches to, and the indoor air
+// temperature used for location INSIDE).
+object house {
+    name house_shell_1;
+    parent house_meter_1;
+    system_mode OFF;                    // thermostat never calls for heating or cooling
+    heating_system_type NONE;           // no heating equipment
+    cooling_system_type NONE;           // no air conditioning
+    auxiliary_system_type NONE;         // no auxiliary / emergency heat
+    thermal_integrity_level VERY_GOOD;  // tight envelope: slows indoor-air drift (HVAC off, no climate object)
+    air_temperature 72 degF;            // initial indoor air temperature [degF]; ambient for the tank
+}
+
+// --- House 1 water heater ---------------------------------------------------
+// Electric tank. Units in brackets are the units GridLAB-D declares for each
+// property; values are entered in those same units so nothing is converted.
+object waterheater {
+    name wh_1;
+    parent house_shell_1;               // electrical + indoor-air connection
+    heat_mode ELECTRIC;                 // electric resistance heating
+    location INSIDE;                    // indoor: tank heat loss goes to the house air
+    tank_volume 50 gal;                 // [gal]    50-gallon tank
+    tank_setpoint 120 degF;             // [degF]   thermostat setpoint
+    thermostat_deadband 2 degF;         // [degF]   TOTAL band width: element on below 119, off above 121
+    heating_element_capacity 4.5 kW;    // [kW]     4.5 kW element (at nominal 240 V)
+    inlet_water_temperature 60 degF;    // [degF]   cold make-up water temperature
+    tank_UA 3.3;                        // 3.3 Btu/(h*degF). Declared as Btu*h/degF in the source; the model
+                                        // uses it as Btu per hour per degF. Left unitless so no conversion applies.
+    temperature 120 degF;               // [degF]   initial tank state: full tank at the setpoint
+}
+
+// Plays water_draw.csv into the heater's water_demand. water_demand is in
+// gpm (gallons per minute) - it is a water flow, not an electrical input.
+// The heater turns this flow into thermal load and electric draw itself.
+object player {
+    name player_wh_draw_1;
+    parent wh_1;
+    property water_demand;              // [gpm]
+    file "${HOUSE1_WATER_FILE}";
+}
+
+// ----------------------------------------------------------------------------
+//  HOUSE 2
+// ----------------------------------------------------------------------------
+
+// --- Service drop: pole-top meter to house 2 meter -----------------------
+object triplex_line {
+    name tline_house_2;
+    phases CS;                          // C-phase primary, split-phase (S) secondary
+    from meter_pole;
+    to house_meter_2;
+    length 100 ft;
+    configuration triplex_line_config;  // baseline 1/0 AA triplex configuration
+    nominal_voltage 120;
+}
+
+// --- House 2 service meter -------------------------------------------------
+// Everything inside house 2 is attached to this meter (as children), so it
+// measures the triplex_load PLUS the water heater combined.
+object triplex_meter {
+    name house_meter_2;
+    phases CS;
+    nominal_voltage 120;
+}
+
+// Output: house_meter_2.csv = combined house 2 demand (load + water heater).
+object recorder {
+    name rec_house_meter_2;
+    parent house_meter_2;
+    file house_meter_2.csv;
+    interval ${RECORD_INTERVAL};
+    property ${HOUSE_METER_PROPERTY};
+}
+
+// --- House 2 demand (triplex_load) ----------------------------------------
+// The triplex_load represents house 2's electrical demand. As a child of
+// house_meter_2 its power is added to that meter.
+object triplex_load {
+    name house_load_2;
+    parent house_meter_2;
+    phases CS;
+    nominal_voltage 120;
+
+    // UNCOMMENT BELOW LINE TO RETURN FROM ZIP-LOAD CALCULATIONS
+    // constant_power_12_real player_house_load_2.value * 1000; // kW -> W conversion from .csv files
+    // ZIP Load Configurations
+    // COMMENT OUT ZIP LOAD TO RETURN TO ABOVE kW -> W CONVERSIONS
+    base_power_12 player_house_load_2.value*${POWER_SCALE};
+
+    impedance_pf_12 ${LOAD_PF};
+    current_pf_12 ${LOAD_PF};
+    power_pf_12 ${LOAD_PF};
+
+    impedance_fraction_12 ${ZIP_Z};
+    current_fraction_12 ${ZIP_I};
+    power_fraction_12 ${ZIP_P};
+    // End Zip Load
+}
+
+// Plays house_profile_<number>.csv into the load.
+object player {
+    name player_house_load_2;
+    // parent house_load_2;
+    // property constant_power_12_real;
+    file "./house_profiles_datasets/house_profile_${HOUSE2_PROFILE_NUM}.csv";
+}
+
+// --- House 2 electrical shell for the water heater ------------------------
+// GridLAB-D's waterheater draws power through a parent `house` (the house
+// supplies the circuit panel the heater attaches to, and the indoor air
+// temperature used for location INSIDE).
+object house {
+    name house_shell_2;
+    parent house_meter_2;
+    system_mode OFF;                    // thermostat never calls for heating or cooling
+    heating_system_type NONE;           // no heating equipment
+    cooling_system_type NONE;           // no air conditioning
+    auxiliary_system_type NONE;         // no auxiliary / emergency heat
+    thermal_integrity_level VERY_GOOD;  // tight envelope: slows indoor-air drift (HVAC off, no climate object)
+    air_temperature 72 degF;            // initial indoor air temperature [degF]; ambient for the tank
+}
+
+// --- House 2 water heater ---------------------------------------------------
+// Electric tank. Units in brackets are the units GridLAB-D declares for each
+// property; values are entered in those same units so nothing is converted.
+object waterheater {
+    name wh_2;
+    parent house_shell_2;               // electrical + indoor-air connection
+    heat_mode ELECTRIC;                 // electric resistance heating
+    location INSIDE;                    // indoor: tank heat loss goes to the house air
+    tank_volume 50 gal;                 // [gal]    50-gallon tank
+    tank_setpoint 120 degF;             // [degF]   thermostat setpoint
+    thermostat_deadband 2 degF;         // [degF]   TOTAL band width: element on below 119, off above 121
+    heating_element_capacity 4.5 kW;    // [kW]     4.5 kW element (at nominal 240 V)
+    inlet_water_temperature 60 degF;    // [degF]   cold make-up water temperature
+    tank_UA 3.3;                        // 3.3 Btu/(h*degF). Declared as Btu*h/degF in the source; the model
+                                        // uses it as Btu per hour per degF. Left unitless so no conversion applies.
+    temperature 120 degF;               // [degF]   initial tank state: full tank at the setpoint
+}
+
+// Plays water_draw.csv into the heater's water_demand. water_demand is in
+// gpm (gallons per minute) - it is a water flow, not an electrical input.
+// The heater turns this flow into thermal load and electric draw itself.
+object player {
+    name player_wh_draw_2;
+    parent wh_2;
+    property water_demand;              // [gpm]
+    file "${HOUSE2_WATER_FILE}";
+}
+
+// ----------------------------------------------------------------------------
+//  HOUSE 3
+// ----------------------------------------------------------------------------
+
+// --- Service drop: pole-top meter to house 3 meter -----------------------
+object triplex_line {
+    name tline_house_3;
+    phases CS;                          // C-phase primary, split-phase (S) secondary
+    from meter_pole;
+    to house_meter_3;
+    length 100 ft;
+    configuration triplex_line_config;  // baseline 1/0 AA triplex configuration
+    nominal_voltage 120;
+}
+
+// --- House 3 service meter -------------------------------------------------
+// Everything inside house 3 is attached to this meter (as children), so it
+// measures the triplex_load PLUS the water heater combined.
+object triplex_meter{
+    name house_meter_3;
+    phases CS;
+    nominal_voltage 120;
+}
+
+// Output: house_meter_3.csv = combined house 3 demand (load + water heater).
+object recorder{
+    name rec_house_meter_3;
+    parent house_meter_3;
+    file house_meter_3.csv;
+    interval ${RECORD_INTERVAL};
+    property ${HOUSE_METER_PROPERTY};
+}
+
+// --- House 3 demand (triplex_load) ----------------------------------------
+// The triplex_load represents house 3's electrical demand. As a child of
+// house_meter_3 its power is added to that meter.
+object triplex_load{
+    name house_load_3;
+    parent house_meter_3;
+    phases CS;
+    nominal_voltage 120;
+
+    // UNCOMMENT BELOW LINE TO RETURN FROM ZIP-LOAD CALCULATIONS
+    // constant_power_12_real player_house_load_3.value * 1000; // kW -> W conversion from .csv files
+    // ZIP Load Configurations
+    // COMMENT OUT ZIP LOAD TO RETURN TO ABOVE kW -> W CONVERSIONS
+    base_power_12 player_house_load_3.value*${POWER_SCALE};
+
+    impedance_pf_12 ${LOAD_PF};
+    current_pf_12 ${LOAD_PF};
+    power_pf_12 ${LOAD_PF};
+
+    impedance_fraction_12 ${ZIP_Z};
+    current_fraction_12 ${ZIP_I};
+    power_fraction_12 ${ZIP_P};
+    // End Zip Load
+}
+
+// Plays house_profile_<number>.csv into the load.
+object player{
+    name player_house_load_3;
+    // parent house_load_3;
+    // property constant_power_12_real;
+    file "./house_profiles_datasets/house_profile_${HOUSE3_PROFILE_NUM}.csv";
+}
+
+// --- House 3 electrical shell for the water heater ------------------------
+// GridLAB-D's waterheater draws power through a parent `house` (the house
+// supplies the circuit panel the heater attaches to, and the indoor air
+// temperature used for location INSIDE).
+// House demand is represented by house_load_3 (triplex_load) above.
+object house{
+    name house_shell_3;
+    parent house_meter_3;
+    system_mode OFF;                    // thermostat never calls for heating or cooling
+    heating_system_type NONE;           // no heating equipment
+    cooling_system_type NONE;           // no air conditioning
+    auxiliary_system_type NONE;         // no auxiliary / emergency heat
+    thermal_integrity_level VERY_GOOD;  // tight envelope: slows indoor-air drift (HVAC off, no climate object)
+    air_temperature 72 degF;            // initial indoor air temperature [degF]; ambient for the tank
+}
+
+// --- House 3 water heater ---------------------------------------------------
+// Electric tank. Units in brackets are the units GridLAB-D declares for each
+// property; values are entered in those same units so nothing is converted.
+object waterheater{
+    name wh_3;
+    parent house_shell_3;               // electrical + indoor-air connection
+    heat_mode ELECTRIC;                 // electric resistance heating
+    location INSIDE;                    // indoor: tank heat loss goes to the house air
+    tank_volume 50 gal;                 // [gal]    50-gallon tank
+    tank_setpoint 120 degF;             // [degF]   thermostat setpoint
+    thermostat_deadband 2 degF;         // [degF]   TOTAL band width: element on below 119, off above 121
+    heating_element_capacity 4.5 kW;    // [kW]     4.5 kW element (at nominal 240 V)
+    inlet_water_temperature 60 degF;    // [degF]   cold make-up water temperature
+    tank_UA 3.3;                        // 3.3 Btu/(h*degF). Declared as Btu*h/degF in the source; the model
+    // uses it as Btu per hour per degF. Left unitless so no conversion applies.
+    temperature 120 degF;               // [degF]   initial tank state: full tank at the setpoint
+}
+
+// Plays water_draw.csv into the heater's water_demand. water_demand is in
+// gpm (gallons per minute) - it is a water flow, not an electrical input.
+// The heater turns this flow into thermal load and electric draw itself.
+object player{
+    name player_wh_draw_3;
+    parent wh_3;
+    property water_demand;              // [gpm]
+    file "${HOUSE3_WATER_FILE}";
+}
+
+// ----------------------------------------------------------------------------
+//  Water-Heater Recorders:
+// ----------------------------------------------------------------------------
+// temperature,is_waterheater_on,actual_load,water_demand;
+
+// actual_load[kW], temperature[degF], water_demand[gpm], 
+
+object recorder {
+    name rec_wh_1;
+    parent wh_1;
+    file wh_1_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${wh_Properties};
+}
+object recorder {
+    name rec_wh_2;
+    parent wh_2;
+    file wh_2_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${wh_Properties};
+}
+object recorder {
+    name rec_wh_3;
+    parent wh_3;
+    file wh_3_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${wh_Properties};
+}
+
+
+// ----------------------------------------------------------------------------
+//  House-Only Recorders:
+// ----------------------------------------------------------------------------
+
+
+object recorder{
+    name rec_house_1;
+    parent house_load_1;
+    file house_1_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${house_Properties};
+}
+object recorder{
+    name rec_house_2;
+    parent house_load_2;
+    file house_2_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${house_Properties};
+}
+object recorder{
+    name rec_house_3;
+    parent house_load_3;
+    file house_3_diagnostic.csv;
+    interval ${RECORD_INTERVAL};
+    property ${house_Properties};
+}
